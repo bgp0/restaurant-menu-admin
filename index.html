@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Saffron &amp; Smoke — Interactive Menu &amp; Admin</title>
+<meta name="description" content="Interactive digital menu with admin panel for a fictional restaurant. Demo project.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3c2 3-3 4.5-1 7 1.2 1.5 4 .8 4-1.5 2.5 2 3 5.5 1 8-2.2 2.8-7.8 2.8-10 0C3.8 13.5 5 9 8 6.5c-.3 2 .7 3.5 2 4C9.5 8 10.5 5 12 3Z" fill="currentColor"/></svg></span><span>Saffron <em>&amp;</em> Smoke</span></a>
+  <nav class="topnav"><a href="#menu">Menu</a><a href="#story">Our Story</a><a href="#visit">Visit</a></nav>
+  <div class="top-actions">
+    <button id="adminBtn" class="btn btn-ghost" type="button">Admin</button>
+    <button id="cartBtn" class="btn btn-primary" type="button">Order <span id="cartCount" class="cart-count">0</span></button>
+  </div>
+</header>
+
+<main id="customerView">
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">Wood fire · Saffron · Slow smoke</p>
+      <h1>A menu you can<br><span>taste with your eyes.</span></h1>
+      <p class="hero-sub">Browse starters, grills, pizza &amp; pasta, desserts and drinks. Tap a dish for details, build your order — every price and photo is managed live from the admin panel.</p>
+      <div class="hero-meta"><span>Open daily 12:00 – 23:30</span><span>·</span><span>Demo restaurant — fictional menu</span></div>
+    </div>
+    <div class="hero-plate" aria-hidden="true">
+      <div class="plate"><div class="plate-inner"><svg viewBox="0 0 120 120" fill="none"><circle cx="60" cy="60" r="34" stroke="#f5c86b" stroke-width="2" stroke-dasharray="4 6"/><path d="M60 34c6 9-9 13-3 21 3.5 4.5 12 2.5 12-4.5 7.5 6 9 16.5 3 24-6.6 8.4-23.4 8.4-30 0-6.6-8.4-3-22 6-29.5-.9 6 2.1 10.5 6 12-1.5-7.5 1.5-16.5 6-23Z" fill="#e8842c"/></svg></div></div>
+      <div class="hero-chip chip-a">Charcoal grilled</div><div class="hero-chip chip-b">House saffron rice</div><div class="hero-chip chip-c">Fresh pasta daily</div>
+    </div>
+  </section>
+
+  <section id="menu" class="menu-section">
+    <div class="section-head"><div><p class="eyebrow dark">Digital menu</p><h2>Explore the menu</h2></div><p id="resultsCount" class="results"></p></div>
+    <div class="toolbar">
+      <label class="search"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="searchInput" type="search" placeholder="Search dishes or ingredients…" aria-label="Search dishes"></label>
+      <div id="categoryBar" class="category-bar" role="tablist" aria-label="Menu categories"></div>
+    </div>
+    <div id="menuGrid" class="menu-grid"></div>
+    <p id="emptyState" class="empty" hidden>No dishes match your search. Try another name or category.</p>
+  </section>
+
+  <section id="story" class="story">
+    <div><p class="eyebrow">Our story</p><h2>Fire first.<br>Everything else follows.</h2></div>
+    <p>Saffron &amp; Smoke is a fictional demo restaurant built to show a complete digital-menu workflow: customers browse, search and order, while the owner updates products, prices and photos from a protected admin panel — no code, no redeploy. Changes save in this browser and appear on the menu instantly.</p>
+  </section>
+
+  <footer id="visit" class="footer">
+    <strong>Saffron &amp; Smoke</strong><span>12 Ember Lane · Open daily 12:00 – 23:30</span><span>Fictional demo — no real orders are taken.</span>
+  </footer>
+</main>
+
+<!-- Admin panel -->
+<section id="adminPanel" class="admin-panel" hidden>
+  <div class="admin-head">
+    <div><p class="eyebrow dark">Admin panel</p><h2>Manage the menu</h2><p class="admin-sub">Add, edit or delete products, change prices and upload photos. Everything saves to this browser (localStorage) and updates the customer menu instantly.</p></div>
+    <div class="admin-head-actions">
+      <button id="backToMenuBtn" class="btn btn-ghost dark" type="button">View menu</button>
+      <button id="resetMenuBtn" class="btn btn-danger-ghost" type="button">Reset to default menu</button>
+      <button id="logoutBtn" class="btn btn-primary" type="button">Log out</button>
+    </div>
+  </div>
+  <div class="admin-layout">
+    <form id="productForm" class="product-form">
+      <h3 id="formTitle">Add a new product</h3>
+      <input id="fId" type="hidden">
+      <label>Dish name<input id="fName" required maxlength="60" placeholder="e.g. Smoked Aubergine Dip"></label>
+      <label>Ingredients / description<textarea id="fDesc" required rows="3" maxlength="180" placeholder="e.g. Charred aubergine, tahini, pomegranate, warm flatbread"></textarea></label>
+      <div class="form-row">
+        <label>Price ($)<input id="fPrice" required type="number" min="0" step="0.01" placeholder="12.50"></label>
+        <label>Calories<input id="fCalories" type="number" min="0" step="1" placeholder="450"></label>
+      </div>
+      <label>Category<select id="fCategory">
+        <option value="starters">Starters</option><option value="mains">Mains</option><option value="grills">Grills</option>
+        <option value="pizza-pasta">Pizza &amp; Pasta</option><option value="desserts">Desserts</option><option value="drinks">Drinks</option>
+      </select></label>
+      <div class="check-row">
+        <label class="check"><input id="fSpicy" type="checkbox"> Spicy</label>
+        <label class="check"><input id="fVeg" type="checkbox"> Vegetarian</label>
+      </div>
+      <label>Product image — upload from device<input id="fImageFile" type="file" accept="image/*"></label>
+      <label>…or paste an image URL<input id="fImageUrl" type="url" placeholder="https://example.com/dish.jpg"></label>
+      <div id="fImagePreview" class="image-preview" hidden><img id="fPreviewImg" alt="Product image preview"><button id="clearImageBtn" class="btn btn-ghost dark small" type="button">Remove image</button></div>
+      <div class="form-actions">
+        <button id="saveProductBtn" class="btn btn-primary" type="submit">Add product</button>
+        <button id="cancelEditBtn" class="btn btn-ghost dark" type="button" hidden>Cancel edit</button>
+      </div>
+    </form>
+    <div class="admin-list-wrap">
+      <div class="admin-list-head"><h3>Current products</h3><span id="adminCount"></span></div>
+      <div id="adminList" class="admin-list"></div>
+    </div>
+  </div>
+</section>
+
+<!-- Cart drawer -->
+<div id="cartOverlay" class="overlay" hidden></div>
+<aside id="cartDrawer" class="cart-drawer" aria-label="Your order" hidden>
+  <div class="drawer-head"><h2>Your order</h2><button id="closeCart" class="icon-btn" type="button" aria-label="Close order">×</button></div>
+  <div id="cartItems" class="cart-items"></div>
+  <p id="cartEmpty" class="empty">Your order is empty. Add something delicious from the menu.</p>
+  <div class="cart-foot">
+    <div class="total-row"><span>Total</span><strong id="cartTotal">$0.00</strong></div>
+    <button id="checkoutBtn" class="btn btn-primary wide" type="button">Place demo order</button>
+    <button id="clearCartBtn" class="btn btn-ghost dark wide" type="button">Clear order</button>
+    <p id="checkoutMsg" class="checkout-msg" role="status"></p>
+  </div>
+</aside>
+
+<!-- Item modal -->
+<div id="itemModal" class="modal" hidden>
+  <div class="modal-card item-card">
+    <button id="closeItemModal" class="icon-btn modal-close" type="button" aria-label="Close dish details">×</button>
+    <div id="itemModalContent"></div>
+  </div>
+</div>
+
+<!-- Login modal -->
+<div id="loginModal" class="modal" hidden>
+  <div class="modal-card login-card">
+    <button id="closeLogin" class="icon-btn modal-close" type="button" aria-label="Close admin login">×</button>
+    <p class="eyebrow dark">Owner access</p><h2>Admin login</h2>
+    <p class="login-sub">Enter the admin PIN to manage products, prices and photos.</p>
+    <label class="pin-label">PIN<input id="pinInput" type="password" inputmode="numeric" maxlength="8" placeholder="••••" autocomplete="off"></label>
+    <p id="loginError" class="login-error" role="alert"></p>
+    <button id="loginBtn" class="btn btn-primary wide" type="button">Open admin panel</button>
+    <p class="login-hint">Demo PIN: <strong>1234</strong></p>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status" hidden></div>
+<script src="js/main.js"></script>
+</body>
+</html>
